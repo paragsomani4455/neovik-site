@@ -48,24 +48,67 @@ async function loadContent(){
 document.addEventListener('DOMContentLoaded', loadContent);
 </script>
 </head>
-<body><div class="wrap">
-<header>
-  <div class="brand">
-  <img src="Logo-PNG.jpg" alt="Neovik" class="logo">
-  <strong>Neovik Advisors</strong>
-</div>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="services.html">Services</a>
-    <a href="work.html">Work</a>
-    <a href="contact.html">Contact</a>
-    <a href="/admin/">Admin</a>
-  </nav>
-</header>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="neovik-logo.png" alt="Neovik Advisors" />
+      </a>
+      <nav class="links">
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a class="btn primary" href="https://wa.me/917304388311?text=Hi%20Neovik%2C%20I%20saw%20your%20website%20and%20want%20to%20talk." target="_blank" rel="noopener">Talk to Us</a>
+      </nav>
+    </div>
+  </header>
 
-<section class="card">
-  <h2>About</h2>
-  <p data-field="about_text">Coming Soon</p>
-</section>
-<footer>© 2025 Neovik Advisors</footer></div></body></html>
+  <main class="container page">
+    <section class="stack">
+      <h1>About Neovik Advisors</h1>
+      <p>Neovik Advisors helps founders turn a strong idea into an investor-ready story, backed by real research and a model that holds up under pressure. We work with AI-first startups and founders in financial services, healthcare, and industrials.</p>
+      <p>We are not a design studio that makes pretty slides. We build the thinking, the narrative, and the numbers so you can raise with confidence.</p>
+    </section>
+
+    <section class="stack">
+      <h2>What we do</h2>
+      <p>Most fundraising fails for boring reasons: unclear positioning, weak market proof, messy unit economics, and a deck that answers the wrong questions. We fix that.</p>
+      <p>Neovik’s core work includes business plans, pitch decks, and financial projection models. We also do industry research, competitor benchmarking, and clear company profiles that investors actually read.</p>
+    </section>
+
+    <section class="stack">
+      <h2>How we work</h2>
+      <p>We start with your current materials and a sharp view of what investors will challenge. Then we build the full stack: market truth, differentiation, go-to-market logic, and a model that ties every claim to a number.</p>
+      <p>You get a clean narrative, a deck that is easy to present, and a plan you can execute.</p>
+    </section>
+
+    <section class="stack">
+      <h2>Investor outreach</h2>
+      <p>Raising is not just about having a good deck. Founders often struggle to reach angels and VCs who are actually a fit and actually investing right now.</p>
+      <p>Neovik runs investor outreach as a core service. We help you identify relevant angels and VCs, secure warm introductions where possible, and execute the outreach end to end: targeting, messaging, follow ups, tracking, and getting you into real investor conversations.</p>
+      <p>The outcome you want is speed and signal. Faster access to the right investors, fewer dead ends, and a smoother path to closing your round.</p>
+    </section>
+
+    <section class="stack">
+      <h2>Why trust us</h2>
+      <p>Neovik is founded by Parag Somani. Parag has 5+ years of experience across market research, strategy, and business storytelling, and has supported fundraising totalling $150M+ across two transactions.</p>
+      <p>Before Neovik, Parag led strategy and analysis work inside a large financial services group and worked on projects spanning hedge fund benchmarking, acquisitions, and deep company research across global sectors.</p>
+    </section>
+
+    <section class="stack">
+      <h2>If you are a founder raising soon</h2>
+      <p>If you have a solid product but your story is not landing, or your numbers do not feel investor-proof, we should talk. A short conversation is usually enough to spot what is missing.</p>
+      <p>
+        <a class="btn primary" href="https://wa.me/917304388311?text=Hi%20Parag%2C%20I%20saw%20your%20site,%20can%20we%20talk?" target="_blank" rel="noopener">
+          Start a Conversation
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© Neovik Advisors. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
