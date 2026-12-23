@@ -1,0 +1,1 @@
+Preview pipeline check, 23 December 2026. This file confirms that Netlify builds a deploy preview from this repository. It is linked from no page.
