@@ -154,8 +154,9 @@ html.js [data-rv].in{opacity:1;transform:none}
   .rows a{grid-template-columns:42px 1fr auto}
   .rows .meta{display:none}
   .meta-grid,.out{grid-template-columns:1fr 1fr}
-  .bar nav{display:none}
-  .bar-in{padding-block:12px}
+  .bar-in{padding-block:12px;flex-wrap:wrap;gap:10px}
+  .bar nav{gap:14px;font-size:10px;order:3;flex-basis:100%;justify-content:flex-start}
+  .bar .tag{font-size:9px}
 }
 @media (prefers-reduced-motion:reduce){
   html.js [data-rv]{opacity:1;transform:none;transition:none}
