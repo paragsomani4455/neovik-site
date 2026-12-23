@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied Bioplastics — Neovik (Mockup B)</title>
+<meta name="description" content="Case study format with placeholder figures.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --bg:#08090a;
+  --bg-2:#0d0f11;
+  --fg:#ece9e2;
+  --dim:#8b9096;
+  --line:#1e2226;
+  --acid:#c6f24e;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --grot:"Space Grotesk",-apple-system,Segoe UI,Arial,sans-serif;
+  --pad:clamp(18px,3.6vw,52px);
+  --max:1360px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--grot);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acid);color:#000}
+.wrap{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:40;background:rgba(8,9,10,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:14px}
+.logo{font-family:var(--grot);font-weight:500;letter-spacing:.34em;font-size:13px}
+.logo i{color:var(--acid);font-style:normal}
+.bar nav{display:flex;gap:20px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.bar nav a:hover{color:var(--fg)}
+.bar .tag{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);padding:6px 9px;color:var(--dim)}
+
+/* hero */
+.hero{position:relative;padding-block:clamp(48px,9vw,120px) clamp(28px,4vw,56px);overflow:hidden}
+#wave{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acid);margin:0 0 22px}
+h1{
+  font-family:var(--grot);font-weight:300;letter-spacing:-.035em;line-height:.92;
+  font-size:clamp(44px,8.4vw,124px);margin:0;max-width:16ch;
+}
+h1 b{font-weight:500}
+.hero-sub{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,5vw,72px);margin-top:clamp(28px,4vw,48px);padding-top:20px;border-top:1px solid var(--line)}
+.hero-sub p{margin:0;font-size:clamp(16px,1.4vw,19px);color:#c9ccc7;max-width:44ch}
+.stats{display:flex;gap:clamp(18px,3vw,44px);flex-wrap:wrap}
+.stat .v{font-family:var(--mono);font-size:clamp(20px,2.2vw,28px);color:var(--fg);display:block;letter-spacing:-.02em}
+.stat .k{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:4px;display:block}
+
+/* section */
+.sec{border-top:1px solid var(--line);padding-block:clamp(40px,6vw,80px)}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(24px,3vw,40px)}
+.sec-h h2{font-family:var(--grot);font-weight:300;font-size:clamp(26px,3.4vw,44px);letter-spacing:-.02em;line-height:1.05;margin:0;max-width:22ch}
+.sec-h .idx{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim);white-space:nowrap}
+
+/* horizontal pinned track */
+.pin{position:relative;height:280vh}
+.pin-in{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.track{display:flex;gap:clamp(14px,2vw,26px);padding-inline:var(--pad);will-change:transform}
+.card{
+  flex:0 0 min(78vw,520px);border:1px solid var(--line);background:linear-gradient(180deg,var(--bg-2),var(--bg));
+  padding:clamp(20px,2.4vw,32px);min-height:min(58vh,420px);display:flex;flex-direction:column;justify-content:space-between;
+}
+.card .n{font-family:var(--mono);font-size:11px;color:var(--acid);letter-spacing:.16em}
+.card h3{font-family:var(--grot);font-weight:400;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;margin:14px 0 0}
+.card .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.card .split h4{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 8px;font-weight:400}
+.card .split p{margin:0;font-size:13.5px;line-height:1.5;color:#c2c5c0}
+.hint{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding:0 var(--pad) 12px}
+
+/* marquee */
+.mq{border-block:1px solid var(--line);overflow:hidden;padding-block:16px;background:var(--bg-2)}
+.mq-in{display:flex;gap:44px;white-space:nowrap;animation:slide 38s linear infinite;font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6f757b}
+.mq-in span b{color:var(--fg);font-weight:400}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* work */
+.rows{list-style:none;margin:0;padding:0}
+.rows li{border-top:1px solid var(--line)}
+.rows li:last-child{border-bottom:1px solid var(--line)}
+.rows a{display:grid;grid-template-columns:64px 1fr 1fr 90px;gap:18px;align-items:center;padding-block:22px;transition:background .3s,color .3s}
+.rows a:hover{background:var(--acid);color:#0a0a0a}
+.rows .no,.rows .meta{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.rows a:hover .no,.rows a:hover .meta{color:#3a3a2a}
+.rows .name{font-size:clamp(20px,2.4vw,30px);letter-spacing:-.02em}
+.rows .go{font-family:var(--mono);justify-self:end;font-size:12px}
+
+/* who */
+.who{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(24px,5vw,64px);align-items:start}
+.portrait{aspect-ratio:4/5;border:1px solid var(--line);background:
+  repeating-linear-gradient(45deg,#0f1214 0 10px,#0b0d0f 10px 20px);position:relative}
+.portrait::after{content:"PORTRAIT / TO COME";position:absolute;left:12px;bottom:10px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--dim)}
+.who h3{font-weight:300;font-size:clamp(24px,2.8vw,38px);letter-spacing:-.02em;line-height:1.15;margin:0 0 18px}
+.who p{color:#c2c5c0;max-width:52ch}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.facts div{background:var(--bg);padding:14px 16px}
+.facts dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 4px}
+.facts dd{margin:0;font-size:14px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding-block:clamp(32px,5vw,60px) 36px;margin-top:clamp(30px,5vw,60px)}
+.mail{font-family:var(--grot);font-weight:300;font-size:clamp(26px,4.4vw,56px);letter-spacing:-.03em;border-bottom:1px solid var(--acid);padding-bottom:6px;display:inline-block}
+.foot-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+/* case */
+.mockbar{background:var(--acid);color:#0a0a0a;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding-block:8px}
+.mockbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.case-head{padding-block:clamp(34px,5vw,64px) clamp(20px,3vw,34px)}
+.case-head h1{font-size:clamp(34px,6vw,88px);max-width:18ch}
+.case-head p.stand{color:#c2c5c0;font-size:clamp(16px,1.6vw,20px);max-width:54ch;margin-top:20px}
+.meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(22px,3vw,36px)}
+.meta-grid div{background:var(--bg);padding:14px 16px}
+.meta-grid dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 5px}
+.meta-grid dd{margin:0;font-size:14px}
+
+.block{display:grid;grid-template-columns:.42fr 1.58fr;gap:clamp(18px,4vw,52px);padding-block:clamp(24px,4vw,40px);border-top:1px solid var(--line)}
+.block h3{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--acid);margin:0;font-weight:400}
+.block p{margin:0 0 1em;color:#c2c5c0;max-width:56ch}
+.block p:last-child{margin-bottom:0}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,48px);padding-block:clamp(24px,4vw,40px);border-top:1px solid var(--line)}
+.two h4{font-family:var(--grot);font-weight:400;font-size:20px;margin:0 0 12px}
+.two ul{list-style:none;margin:0;padding:0;font-size:14px;color:#c2c5c0}
+.two li{padding-block:9px;border-bottom:1px solid var(--line)}
+.two li:last-child{border-bottom:0}
+
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3vw,40px);padding-block:clamp(26px,4vw,44px);border-top:1px solid var(--line)}
+.out .v{font-family:var(--mono);font-size:clamp(26px,3.4vw,44px);letter-spacing:-.03em;display:block}
+.out .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:6px;display:block}
+.ph{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;border:1px dashed var(--acid);color:var(--acid);padding:3px 6px}
+blockquote{margin:clamp(26px,4vw,44px) 0 0;padding-block:clamp(22px,4vw,36px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:clamp(20px,2.6vw,32px);font-weight:300;letter-spacing:-.02em;line-height:1.3}
+blockquote cite{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:16px;font-style:normal}
+.next{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:clamp(24px,4vw,40px);border-top:1px solid var(--line);margin-top:clamp(24px,4vw,40px)}
+.next .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.next a{font-size:clamp(20px,2.8vw,32px);letter-spacing:-.02em}
+
+html.js [data-rv]{opacity:0;transform:translateY(14px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+html.js [data-rv].in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero-sub,.who,.block,.two{grid-template-columns:1fr}
+  .pin{height:auto}
+  .pin-in{position:static;height:auto;display:block;overflow:visible}
+  .track{flex-direction:column;transform:none!important;padding-inline:var(--pad)}
+  .card{flex:1 1 auto;min-height:0}
+  .hint{display:none}
+  .rows a{grid-template-columns:42px 1fr auto}
+  .rows .meta{display:none}
+  .meta-grid,.out{grid-template-columns:1fr 1fr}
+  .bar nav{display:none}
+  .bar-in{padding-block:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html.js [data-rv]{opacity:1;transform:none;transition:none}
+  .mq-in{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="mockbar"><div class="wrap"><span>Mockup / case format</span><span>All figures are placeholders</span></div></div>
+<div class="bar"><div class="wrap bar-in">
+  <a class="logo" href="index.html">NEOVIK<i>.</i></a>
+  <nav>
+    <a href="index.html">Index</a>
+    <a href="index.html#method">Method</a>
+    <a href="index.html#work">Work</a>
+    <a href="practice.html">Practice</a>
+  </nav>
+  <span class="tag">Deep tech only</span>
+</div></div>
+
+<main>
+  <section class="case-head wrap">
+    <p class="kick" data-rv>Case 01 / Materials</p>
+    <h1 data-rv data-delay="40">Applied Bioplastics</h1>
+    <p class="stand" data-rv>A polymer that biodegrades in soil, and a market that had never bought it before. The round and the first commercial order were run as one process.</p>
+    <div class="meta-grid" data-rv>
+      <div><dt>Client</dt><dd>Applied Bioplastics</dd></div>
+      <div><dt>Sector</dt><dd>Materials</dd></div>
+      <div><dt>Stage</dt><dd>Seed</dd></div>
+      <div><dt>Engagement</dt><dd>Capital + commercial</dd></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="block" data-rv>
+      <h3>Situation</h3>
+      <div>
+        <p>[Placeholder] The technology was ahead of the market's vocabulary. Buyers asked for a certification that did not exist yet; investors asked for a unit economics case that depended on a plant that had not been built.</p>
+        <p>[Placeholder] Two conversations were running in parallel and contradicting each other: the round was priced on a volume assumption the pipeline had not earned.</p>
+      </div>
+    </div>
+
+    <div class="two" data-rv>
+      <div>
+        <h4>Capital track</h4>
+        <ul>
+          <li>[Placeholder] Model rebuilt around three verifiable cost lines</li>
+          <li>[Placeholder] Two-page memo and diligence pack written</li>
+          <li>[Placeholder] Eleven funds sequenced, meetings run</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Commercial track</h4>
+        <ul>
+          <li>[Placeholder] 40 converters mapped, 9 named as able to switch</li>
+          <li>[Placeholder] Technical calls and two plant visits run</li>
+          <li>[Placeholder] Paid pilot closed before the round closed</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="out" data-rv>
+      <div><span class="v">$4.0M</span><span class="k">Round closed</span><span class="ph">Placeholder</span></div>
+      <div><span class="v">9</span><span class="k">Paid pilots signed</span><span class="ph">Placeholder</span></div>
+      <div><span class="v">14 wks</span><span class="k">First call to term sheet</span><span class="ph">Placeholder</span></div>
+    </div>
+
+    <blockquote data-rv>
+      “[Placeholder quote: what changed, in the founder's own words, in one or two sentences.]”
+      <cite>Founder, Applied Bioplastics</cite>
+    </blockquote>
+
+    <div class="next"><span class="lbl">Next case</span><a href="case.html">Proptonomy →</a></div>
+  </div>
+</main>
+<footer><div class="wrap">
+  <p class="kick">Open a channel</p>
+  <a class="mail" href="mailto:parag@theneovik.com">parag@theneovik.com</a>
+  <div class="foot-row">
+    <span>Neovik Advisors / Bengaluru</span>
+    <span>Mockup B / Signal</span>
+    <span>Case figures are placeholders</span>
+  </div>
+</div></footer>
+<script>
+document.documentElement.classList.add('js');
+
+// reveal
+document.addEventListener('DOMContentLoaded',()=>{
+  const els=document.querySelectorAll('[data-rv]');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -10% 0px',threshold:.06});
+  els.forEach(e=>io.observe(e));
+
+  // horizontal pin
+  const pin=document.querySelector('.pin');
+  const track=document.querySelector('.track');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(pin&&track&&!reduce&&window.innerWidth>900){
+    let raf=null;
+    const onScroll=()=>{
+      if(raf) return;
+      raf=requestAnimationFrame(()=>{
+        raf=null;
+        const r=pin.getBoundingClientRect();
+        const total=pin.offsetHeight-window.innerHeight;
+        const p=Math.min(Math.max(-r.top/Math.max(total,1),0),1);
+        const dist=track.scrollWidth-window.innerWidth+40;
+        track.style.transform='translateX('+(-p*Math.max(dist,0))+'px)';
+      });
+    };
+    addEventListener('scroll',onScroll,{passive:true});
+    addEventListener('resize',onScroll);
+    onScroll();
+  }
+
+  // wave canvas
+  const c=document.getElementById('wave');
+  if(c){
+    const ctx=c.getContext('2d');
+    let t=0, w=0, h=0;
+    const dpr=Math.min(devicePixelRatio||1,2);
+    const size=()=>{w=c.clientWidth;h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);};
+    size(); addEventListener('resize',size);
+    const draw=()=>{
+      ctx.clearRect(0,0,w,h);
+      const lines=26;
+      for(let i=0;i<lines;i++){
+        ctx.beginPath();
+        const yBase=(i/(lines-1))*h;
+        for(let x=0;x<=w;x+=8){
+          const k=x/w;
+          const y=yBase+Math.sin((x*0.006)+t*0.6+i*0.42)*10*Math.sin(k*Math.PI)+Math.sin(t*0.9+i)*2;
+          x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+        }
+        ctx.strokeStyle='rgba(198,242,78,'+(0.05+0.10*(i/lines))+')';
+        ctx.lineWidth=1;
+        ctx.stroke();
+      }
+      t+=0.006;
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(draw);
+    };
+    draw();
+  }
+});
+</script>
+</body>
+</html>
