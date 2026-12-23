@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work — Neovik</title>
-<meta name="description" content="Selected engagements.">
+<meta name="description" content="Selected mandates: deep-tech rounds and first customers.">
 <meta name="robots" content="noindex, nofollow">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&display=swap');
@@ -100,9 +100,9 @@ h1 em{font-style:italic;color:var(--hot)}
 /* case */
 .mockbar{background:var(--hot);color:#fff;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding-block:8px}
 .mockbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--ink);padding-top:16px}
-.meta dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
-.meta dd{margin:0;font-size:14px}
+.meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--ink);padding-top:16px}
+.meta-grid dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
+.meta-grid dd{margin:0;font-size:14px}
 .band{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--line)}
 .band p{margin:0;max-width:42ch}
 .out{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,44px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--ink)}
@@ -144,7 +144,7 @@ html.js [data-rv].in{opacity:1;transform:none}
   .track2 .side+.side{border-left:0;border-top:1px solid var(--ink)}
   .rows a{grid-template-columns:40px 1fr auto}
   .rows .meta{display:none}
-  .meta,.out{grid-template-columns:1fr 1fr}
+  .meta-grid,.out{grid-template-columns:1fr 1fr}
   .top nav{gap:14px;font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -152,6 +152,12 @@ html.js [data-rv].in{opacity:1;transform:none}
   html.js [data-rv]{opacity:1;transform:none;transition:none}
   h1 .l>span{transform:none;transition:none}
 }
+
+.gap{display:inline-block;border:1px dashed var(--hot);color:var(--hot);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;margin:0 4px;vertical-align:2px}
+.note{font-size:14px;color:#26262a;margin-top:22px;max-width:56ch;padding-left:52px}
+.fee{display:flex;gap:clamp(16px,3vw,44px);flex-wrap:wrap;border-top:1px solid var(--ink);margin-top:clamp(22px,3vw,38px);padding-top:16px;font-size:13px;color:#26262a}
+.fee div{max-width:30ch}
+.fee b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:500}
 </style>
 </head>
 <body>
@@ -168,15 +174,17 @@ html.js [data-rv].in{opacity:1;transform:none}
   <section class="page-head wrap">
     <p class="eyebrow">Work</p>
     <h1><span class="l"><span>Selected</span></span><span class="l"><span><em>work</em>.</span></span></h1>
+    <p class="stand" data-rv>Four named mandates, two more under NDA. Client names on request, with permission.</p>
   </section>
 
   <div class="wrap">
     <ul class="rows">
-      <li data-rv><a href="case.html"><span class="no">01</span><span class="name">Applied Bioplastics</span><span class="meta">Materials, capital and commercial</span><span class="go2">→</span></a></li>
-      <li data-rv><a href="case.html"><span class="no">02</span><span class="name">Proptonomy</span><span class="meta">Property technology, commercial</span><span class="go2">→</span></a></li>
-      <li data-rv><a href="case.html"><span class="no">03</span><span class="name">Megh Communications</span><span class="meta">Sovereign AI, capital</span><span class="go2">→</span></a></li>
-      <li data-rv><a href="case.html"><span class="no">04</span><span class="name">Hobasa</span><span class="meta">Applied AI, investor relations</span><span class="go2">→</span></a></li>
+      <li data-rv><a href="case.html"><span class="no">01</span><span class="name">Applied Bioplastics</span><span class="meta">Materials. Seed round and first paid pilots</span><span class="go2">→</span></a></li>
+      <li data-rv><a href="case.html"><span class="no">02</span><span class="name">Proptonomy</span><span class="meta">Property technology. Commercial <span class="gap">scope to confirm</span></span><span class="go2">→</span></a></li>
+      <li data-rv><a href="case.html"><span class="no">03</span><span class="name">Megh Communications</span><span class="meta">Sovereign AI infrastructure. Capital, retainer, paused December 2026</span><span class="go2">→</span></a></li>
+      <li data-rv><a href="case.html"><span class="no">04</span><span class="name">Hobasa</span><span class="meta">Applied AI for finance and HR. Investor relations, ten meetings by mid-January</span><span class="go2">→</span></a></li>
     </ul>
+    <p class="note">Two further mandates run under NDA: a solar deep-tech Series A on success fee, and a US$4M water-treatment round on retainer.</p>
 
     <section class="band" style="margin-top:clamp(26px,4vw,48px)">
       <div class="art" data-rv><svg class="plate" viewBox="0 0 640 460" role="img" aria-label="Diagram: a short list of named funds, most ruled out">
@@ -186,12 +194,12 @@ html.js [data-rv].in{opacity:1;transform:none}
 <g fill="none" stroke="#0a0a0a" stroke-width=".8" opacity=".5"><path d="M60 90 L216 222"/><path d="M450 288 L60 90"/><path d="M294 156 L450 288"/><path d="M138 354 L294 156"/><path d="M528 222 L138 354"/><path d="M372 90 L528 222"/><path d="M216 288 L372 90"/></g>
 <g font-family="Archivo,Arial" font-size="9" letter-spacing="2" fill="#6b6b66"><text x="60" y="424">TWENTY NAMES, NOT TWO HUNDRED</text></g>
 </svg><p class="cap">Every mandate starts with a list</p></div>
-      <div data-rv><p>Each of these started with a short list of names that could act, and a case that survived their questions.</p></div>
+      <div data-rv><p>Each of these began with a short list of names that could act, and a case that survived their questions.</p></div>
     </section>
   </div>
 </main>
 <footer><div class="wrap foot-row">
-  <span>Neovik Advisors, Bengaluru</span><span><a href="contact.html">Contact</a></span><span>Case figures are placeholders</span>
+  <span>Neovik Advisors, Bengaluru</span><span><a href="contact.html">parag@theneovik.com</a></span><span>Case figures are placeholders</span>
 </div></footer><script>
 document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded',()=>{

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Practice — Neovik</title>
-<meta name="description" content="One person runs every mandate.">
+<meta name="description" content="Parag Somani runs every mandate himself.">
 <meta name="robots" content="noindex, nofollow">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&display=swap');
@@ -100,9 +100,9 @@ h1 em{font-style:italic;color:var(--hot)}
 /* case */
 .mockbar{background:var(--hot);color:#fff;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding-block:8px}
 .mockbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--ink);padding-top:16px}
-.meta dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
-.meta dd{margin:0;font-size:14px}
+.meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--ink);padding-top:16px}
+.meta-grid dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
+.meta-grid dd{margin:0;font-size:14px}
 .band{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--line)}
 .band p{margin:0;max-width:42ch}
 .out{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,44px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--ink)}
@@ -144,7 +144,7 @@ html.js [data-rv].in{opacity:1;transform:none}
   .track2 .side+.side{border-left:0;border-top:1px solid var(--ink)}
   .rows a{grid-template-columns:40px 1fr auto}
   .rows .meta{display:none}
-  .meta,.out{grid-template-columns:1fr 1fr}
+  .meta-grid,.out{grid-template-columns:1fr 1fr}
   .top nav{gap:14px;font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -152,6 +152,12 @@ html.js [data-rv].in{opacity:1;transform:none}
   html.js [data-rv]{opacity:1;transform:none;transition:none}
   h1 .l>span{transform:none;transition:none}
 }
+
+.gap{display:inline-block;border:1px dashed var(--hot);color:var(--hot);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;margin:0 4px;vertical-align:2px}
+.note{font-size:14px;color:#26262a;margin-top:22px;max-width:56ch;padding-left:52px}
+.fee{display:flex;gap:clamp(16px,3vw,44px);flex-wrap:wrap;border-top:1px solid var(--ink);margin-top:clamp(22px,3vw,38px);padding-top:16px;font-size:13px;color:#26262a}
+.fee div{max-width:30ch}
+.fee b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:500}
 </style>
 </head>
 <body>
@@ -168,6 +174,7 @@ html.js [data-rv].in{opacity:1;transform:none}
   <section class="page-head wrap">
     <p class="eyebrow">Practice</p>
     <h1><span class="l"><span>A practice,</span></span><span class="l"><span>not an <em>agency</em>.</span></span></h1>
+    <p class="stand" data-rv>One person signs the mandate, builds the list and sits in the room. No associates, no handover.</p>
   </section>
 
   <div class="wrap">
@@ -175,9 +182,10 @@ html.js [data-rv].in{opacity:1;transform:none}
       <div class="portrait" data-rv></div>
       <div data-rv>
         <p class="lead">Parag Somani, founder.</p>
-        <p>Ten years in finance and strategy, most of it in group strategy at Bajaj Finserv.</p>
-        <p>He built and ran a consumer business of his own, which is where he learned why good products stall.</p>
-        <p>He publishes DeepTechTracker, the deep-tech funding tracker that keeps the investor map current between mandates.</p>
+        <p>Ten years in finance and strategy, most of it in group strategy at Bajaj Finserv, working with Sanjiv Bajaj and Devang Modi.</p>
+        <p>He built and ran Silverline Chocolate, a consumer business, alongside a full-time job. It stalled for reasons that had nothing to do with the product, which is where the practice comes from.</p>
+        <p>He teaches on ICAI's virtual certificate course on cross-border outsourcing work, for Canadian mid-market M&amp;A delivered from India.</p>
+        <p>He publishes DeepTechTracker, the deep-tech news and funding tracker: 118 fund profiles, weekly funding rounds, company and sector pages.</p>
       </div>
     </div>
 
@@ -185,12 +193,12 @@ html.js [data-rv].in{opacity:1;transform:none}
       <div><h4>The truth first</h4><p>If a round is not fundable, that is said before a mandate is signed.</p></div>
       <div><h4>Named names</h4><p>Every fund and buyer on a list can act. Volume is not outreach.</p></div>
       <div><h4>Nothing invented</h4><p>No borrowed logos, no projected numbers dressed as actuals.</p></div>
-      <div><h4>One sector</h4><p>Deep tech on success fee. Everything else on retainer.</p></div>
+      <div><h4>One sector</h4><p>Deep tech on success fee. Everything else on retainer, if it is taken at all.</p></div>
     </div>
   </div>
 </main>
 <footer><div class="wrap foot-row">
-  <span>Neovik Advisors, Bengaluru</span><span><a href="contact.html">Contact</a></span><span>Case figures are placeholders</span>
+  <span>Neovik Advisors, Bengaluru</span><span><a href="contact.html">parag@theneovik.com</a></span><span>Case figures are placeholders</span>
 </div></footer><script>
 document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded',()=>{
