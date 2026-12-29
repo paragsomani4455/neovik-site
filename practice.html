@@ -98,8 +98,6 @@ h1 em{font-style:italic;color:var(--hot)}
 .track2 b{font-weight:600}
 
 /* case */
-.mockbar{background:var(--hot);color:#fff;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding-block:8px}
-.mockbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--ink);padding-top:16px}
 .meta-grid dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
 .meta-grid dd{margin:0;font-size:14px}
@@ -116,10 +114,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 .next a{font-family:var(--serif);font-size:clamp(22px,3vw,34px)}
 
 /* practice */
-.who{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,72px);align-items:start;padding-block:clamp(20px,3vw,36px)}
-.portrait{aspect-ratio:4/5;border:1px solid var(--line);background:var(--soft);position:relative;overflow:hidden}
-.portrait::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(0,0,0,.05) 22px 23px)}
-.portrait::after{content:"Portrait to come";position:absolute;left:14px;bottom:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.who{display:grid;grid-template-columns:1fr;gap:0;align-items:start;padding-block:clamp(20px,3vw,36px);max-width:62ch}
 .who p{max-width:44ch;margin:0 0 14px}
 .who .lead{font-family:var(--serif);font-size:clamp(22px,2.6vw,34px);line-height:1.2;margin:0 0 18px}
 .four{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);padding-block:clamp(26px,4vw,44px);border-top:1px solid var(--line)}
@@ -179,11 +174,9 @@ html.js [data-rv].in{opacity:1;transform:none}
 
   <div class="wrap">
     <div class="who">
-      <div class="portrait" data-rv></div>
       <div data-rv>
         <p class="lead">Parag Somani, founder.</p>
         <p>Ten years of working. Two of them in group strategy at Bajaj Finserv, in Sanjiv Bajaj's team with Devang Modi.</p>
-        <p>He built and ran Silverline Chocolate, a consumer business, alongside a full-time job. It stalled because he could not leave the job to run it.</p>
         <p>He teaches on ICAI's virtual certificate course on cross-border outsourcing work, the Canada track.</p>
         <p>He publishes DeepTechTracker, the deep-tech news and funding tracker: 118 fund profiles, weekly funding rounds, company and sector pages.</p>
       </div>
@@ -198,7 +191,7 @@ html.js [data-rv].in{opacity:1;transform:none}
   </div>
 </main>
 <footer><div class="wrap foot-row">
-  <span>Neovik Advisors, Bengaluru</span><span><a href="contact.html">parag@theneovik.com</a></span><span>Case figures are placeholders</span>
+  <span>Neovik Advisors, Bengaluru</span><span><a href="contact.html">parag@theneovik.com</a></span><span>Deep tech, seed to Series A</span>
 </div></footer><script>
 document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded',()=>{
