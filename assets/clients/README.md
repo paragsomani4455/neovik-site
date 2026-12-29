@@ -1,1 +1,0 @@
-client logos go here
