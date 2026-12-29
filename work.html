@@ -75,8 +75,7 @@ h1 em{font-style:italic;color:var(--hot)}
 /* work rows */
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
 .rows li{border-bottom:1px solid var(--line)}
-.rows a{display:grid;grid-template-columns:52px 1fr 1fr 40px;gap:18px;align-items:center;padding-block:24px;transition:color .3s,transform .45s cubic-bezier(.16,1,.3,1)}
-.rows a:hover{color:var(--hot);transform:translateX(8px)}
+.rows .row{display:grid;grid-template-columns:52px 1fr 1fr;gap:18px;align-items:center;padding-block:24px}
 .rows .no{font-size:11px;letter-spacing:.14em;color:var(--muted)}
 .rows .name{font-family:var(--serif);font-size:clamp(22px,2.6vw,36px);line-height:1}
 .rows .meta{font-size:13px;color:var(--muted)}
@@ -98,8 +97,6 @@ h1 em{font-style:italic;color:var(--hot)}
 .track2 b{font-weight:600}
 
 /* case */
-.mockbar{background:var(--hot);color:#fff;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding-block:8px}
-.mockbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--ink);padding-top:16px}
 .meta-grid dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
 .meta-grid dd{margin:0;font-size:14px}
@@ -117,9 +114,6 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 
 /* practice */
 .who{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,72px);align-items:start;padding-block:clamp(20px,3vw,36px)}
-.portrait{aspect-ratio:4/5;border:1px solid var(--line);background:var(--soft);position:relative;overflow:hidden}
-.portrait::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(0,0,0,.05) 22px 23px)}
-.portrait::after{content:"Portrait to come";position:absolute;left:14px;bottom:12px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .who p{max-width:44ch;margin:0 0 14px}
 .who .lead{font-family:var(--serif);font-size:clamp(22px,2.6vw,34px);line-height:1.2;margin:0 0 18px}
 .four{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);padding-block:clamp(26px,4vw,44px);border-top:1px solid var(--line)}
@@ -142,7 +136,7 @@ html.js [data-rv].in{opacity:1;transform:none}
   .hero,.block,.band,.who,.track2,.four{grid-template-columns:1fr}
   .block.flip .art{order:0}
   .track2 .side+.side{border-left:0;border-top:1px solid var(--ink)}
-  .rows a{grid-template-columns:40px 1fr auto}
+  .rows .row{grid-template-columns:40px 1fr}
   .rows .meta{display:none}
   .meta-grid,.out{grid-template-columns:1fr 1fr}
   .top nav{gap:14px;font-size:11px}
@@ -179,12 +173,11 @@ html.js [data-rv].in{opacity:1;transform:none}
 
   <div class="wrap">
     <ul class="rows">
-      <li data-rv><a href="case.html"><span class="no">01</span><span class="name">Applied Bioplastics</span><span class="meta">Materials. Seed round</span><span class="go2">→</span></a></li>
-      <li data-rv><a href="case.html"><span class="no">02</span><span class="name">Proptonomy</span><span class="meta">Property technology. Commercial <span class="gap">scope to confirm</span></span><span class="go2">→</span></a></li>
-      <li data-rv><a href="case.html"><span class="no">03</span><span class="name">Megh Communications</span><span class="meta">Sovereign AI infrastructure. Capital, retainer, paused December 2026</span><span class="go2">→</span></a></li>
-      <li data-rv><a href="case.html"><span class="no">04</span><span class="name">Hobasa</span><span class="meta">Applied AI for finance and HR. Investor relations, ten meetings by mid-January</span><span class="go2">→</span></a></li>
+      <li data-rv><div class="row"><span class="no">01</span><span class="name">Applied Bioplastics</span><span class="meta">Materials. Seed round</span></div></li>
+      <li data-rv><div class="row"><span class="no">02</span><span class="name">Megh Communications</span><span class="meta">Sovereign AI infrastructure. Capital, retainer, paused December 2026</span></div></li>
+      <li data-rv><div class="row"><span class="no">03</span><span class="name">Hobasa</span><span class="meta">Applied AI for finance and HR. Investor relations, ten meetings by mid-January</span></div></li>
     </ul>
-    <p class="note">Two further mandates run under NDA: a solar deep-tech Series A on success fee, and a US$4M water-treatment round on retainer.</p>
+    <p class="note">Two further mandates, described without client names: a solar deep-tech Series A on success fee, and a US$4M water-treatment round on retainer.</p>
 
     <section class="band" style="margin-top:clamp(26px,4vw,48px)">
       <div class="art" data-rv><svg class="plate" viewBox="0 0 640 460" role="img" aria-label="Diagram: a short list of named funds, most ruled out">
@@ -199,7 +192,7 @@ html.js [data-rv].in{opacity:1;transform:none}
   </div>
 </main>
 <footer><div class="wrap foot-row">
-  <span>Neovik Advisors, Bengaluru</span><span><a href="contact.html">parag@theneovik.com</a></span><span>Case figures are placeholders</span>
+  <span>Neovik Advisors, Bengaluru</span><span><a href="contact.html">parag@theneovik.com</a></span><span>Deep tech, seed to Series A</span>
 </div></footer><script>
 document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded',()=>{
