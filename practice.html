@@ -120,12 +120,7 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 .next a{font-family:var(--serif);font-size:clamp(22px,3vw,34px)}
 
 /* practice */
-.who{display:grid;grid-template-columns:1fr;gap:clamp(20px,3vw,28px);align-items:start;padding-block:clamp(20px,3vw,36px);max-width:62ch}
-.objpanel{border:1px solid var(--ink);padding:clamp(18px,2.2vw,28px);display:flex;align-items:flex-end;justify-content:flex-start}
-.objpanel .obj{margin:0}
-@media (min-width:1001px){
-  .who{grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,5vw,72px);max-width:none;align-items:end}
-}
+.who{display:grid;grid-template-columns:1fr;gap:0;align-items:start;padding-block:clamp(20px,3vw,36px);max-width:62ch}
 .who p{max-width:44ch;margin:0 0 14px}
 .who .lead{font-family:var(--serif);font-size:clamp(22px,2.6vw,34px);line-height:1.2;margin:0 0 18px}
 .who .obj{display:block;height:clamp(96px,9vw,120px);width:auto;margin:0 0 6px}
@@ -193,7 +188,6 @@ html.js [data-rv].in{opacity:1;transform:none}
         <p>He teaches on ICAI's virtual certificate course on cross-border outsourcing work, the Canada track.</p>
         <p>He publishes DeepTechTracker, the deep-tech news and funding tracker: 118 fund profiles, weekly funding rounds, company and sector pages.</p>
       </div>
-      <div class="objpanel" data-rv><img class="obj obj--tall" src="assets/img/obj/obj-arm.webp" alt="" width="523" height="616" loading="lazy"></div>
     </div>
 
     <div class="four" data-rv>
