@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neovik — Deep-tech fundraising and business development</title>
+<meta name="description" content="Neovik raises seed and Series A rounds for Indian deep-tech companies, and sells the first units for the ones that are ready.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600&display=swap');
+
+:root{
+  --paper:#ffffff;
+  --soft:#f4f2ed;
+  --ink:#0a0a0a;
+  --muted:#6b6b66;
+  --line:#e4e2dc;
+  --hot:#ff3b00;
+  --serif:"Instrument Serif",Didot,"Times New Roman",serif;
+  --sans:"Archivo",-apple-system,Segoe UI,Arial,sans-serif;
+  --pad:clamp(18px,3.4vw,48px);
+  --max:1200px;
+  --rail:clamp(0px,15vw,200px);
+  --gap:clamp(64px,9vw,132px);
+  --gap-s:clamp(40px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--hot);color:#fff}
+
+/* top */
+.top{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);color:var(--ink)}
+.top-in{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--pad)}
+.top .mark{font-family:var(--serif);font-size:22px}
+.top nav{display:flex;gap:22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.top nav a{opacity:.8}
+.top nav a:hover,.top nav a.on{opacity:1}
+
+/* rail */
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);display:flex;flex-direction:column;justify-content:center;gap:14px;padding-left:var(--pad);z-index:40}
+.rail a{display:flex;align-items:baseline;gap:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .3s}
+.rail a .n{font-family:var(--serif);font-size:13px;color:var(--line);transition:color .3s}
+.rail a:hover,.rail a.on{color:var(--ink)}
+.rail a.on .n{color:var(--hot)}
+
+main{margin-left:var(--rail)}
+.wrap{max-width:var(--max);padding-inline:var(--pad)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:end;padding-block:calc(var(--gap) + 32px) var(--gap-s)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 clamp(20px,3vw,34px)}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--hot)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.6vw,72px);line-height:.98;letter-spacing:-.02em;margin:0;max-width:14ch}
+h1 .l{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em}
+h1 .l>span{display:block;transform:translateY(130%);transition:transform 1.05s cubic-bezier(.16,1,.3,1)}
+html.js h1.in .l>span,html:not(.js) h1 .l>span{transform:none}
+h1 em{font-style:italic;color:var(--hot)}
+.hero-side p{margin:0;font-size:17px;line-height:1.55;max-width:36ch}
+.hero-side .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tag{border:1px solid var(--line);border-radius:100px;padding:7px 14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* section blocks */
+.blocks{border-top:1px solid var(--line);margin-top:var(--gap-s)}
+.block{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,64px);align-items:center;padding-block:var(--gap-s);border-bottom:1px solid var(--line)}
+.block.flip .art{order:2}
+.block h2{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,36px);line-height:1.05;letter-spacing:-.015em;margin:0 0 14px;max-width:18ch}
+.block p{margin:0 0 18px;max-width:40ch;color:#26262a}
+.go{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--hot);padding-bottom:5px}
+.go:hover{color:var(--hot)}
+.hero-side{align-self:start}
+.hero-side .glance{margin:0 0 20px;font-family:var(--serif);font-size:clamp(19px,1.7vw,24px);line-height:1.25;max-width:26ch}
+.hero-side .go{margin-top:24px}
+.hero .sub{margin:26px 0 0;font-size:17px;line-height:1.55;max-width:44ch;color:#26262a}
+.proof{padding-block:var(--gap-s)}
+.proof .eyebrow{margin-bottom:var(--gap-s)}
+.proof .go{margin-top:26px}
+.art{position:relative}
+.plate{width:100%;height:auto;display:block;background:var(--soft)}
+.cap{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+
+/* work rows */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.rows li{border-bottom:1px solid var(--line)}
+.rows .row{display:grid;grid-template-columns:52px 1fr 1fr;gap:18px;align-items:center;padding-block:24px}
+.rows .no{font-size:11px;letter-spacing:.14em;color:var(--muted)}
+.rows .name{font-family:var(--serif);font-size:clamp(22px,2.6vw,36px);line-height:1}
+.rows .meta{font-size:13px;color:var(--muted)}
+.rows .go2{justify-self:end;font-size:18px}
+
+/* generic page head */
+.page-head{padding-block:calc(var(--gap) + 32px) var(--gap-s)}
+.page-head h1{font-size:clamp(34px,4.6vw,60px)}
+.stand{font-family:var(--serif);font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:36ch;margin:22px 0 0;letter-spacing:-.01em}
+
+/* method page */
+.track2{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--ink);margin-top:clamp(24px,4vw,44px)}
+.track2 .side{padding:clamp(20px,3vw,36px)}
+.track2 .side+.side{border-left:1px solid var(--ink)}
+.track2 h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,40px);margin:0 0 16px}
+.track2 ol{margin:0;padding:0;list-style:none;counter-reset:m}
+.track2 li{counter-increment:m;padding-block:12px;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.track2 li::before{content:counter(m,decimal-leading-zero);font-size:10px;letter-spacing:.16em;color:var(--hot);display:block;margin-bottom:5px}
+.track2 b{font-weight:600}
+
+/* case */
+.meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(22px,3vw,36px);border-top:1px solid var(--ink);padding-top:16px}
+.meta-grid dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
+.meta-grid dd{margin:0;font-size:14px}
+.band{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,52px);border-top:1px solid var(--line)}
+.band p{margin:0;max-width:42ch}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,44px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--ink)}
+.out .v{font-family:var(--serif);font-size:clamp(34px,4.6vw,64px);line-height:1;display:block}
+.out .k{font-size:12px;color:var(--muted);margin-top:8px;display:block}
+.ph{display:inline-block;margin-top:10px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;border:1px dashed var(--hot);color:var(--hot);padding:3px 6px}
+blockquote{margin:clamp(24px,4vw,44px) 0 0;padding-block:clamp(22px,4vw,36px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:var(--serif);font-size:clamp(22px,3vw,38px);line-height:1.2}
+blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.next{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:clamp(22px,4vw,38px);border-top:1px solid var(--ink);margin-top:clamp(22px,4vw,38px)}
+.next .lbl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.next a{font-family:var(--serif);font-size:clamp(22px,3vw,34px)}
+
+/* practice */
+.who{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,72px);align-items:start;padding-block:clamp(20px,3vw,36px)}
+.who p{max-width:44ch;margin:0 0 14px}
+.who .lead{font-family:var(--serif);font-size:clamp(22px,2.6vw,34px);line-height:1.2;margin:0 0 18px}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);padding-block:clamp(26px,4vw,44px);border-top:1px solid var(--line)}
+.four h4{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.2vw,28px);margin:0 0 8px}
+.four p{margin:0;font-size:14px;color:#26262a}
+
+/* contact */
+.contact{padding-block:clamp(40px,6vw,80px)}
+.mail{font-family:var(--serif);font-size:clamp(30px,5.6vw,74px);line-height:1.05;display:inline-block;letter-spacing:-.01em;border-bottom:2px solid var(--hot);padding-bottom:8px}
+
+footer{border-top:1px solid var(--ink);padding-block:var(--gap-s) 36px}
+.foot-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+html.js [data-rv]{opacity:0;transform:translateY(16px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+html.js [data-rv].in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  :root{--rail:0px}
+  .rail{display:none}
+  .hero,.block,.band,.who,.track2,.four{grid-template-columns:1fr}
+  .block.flip .art{order:0}
+  .track2 .side+.side{border-left:0;border-top:1px solid var(--ink)}
+  .rows .row{grid-template-columns:40px 1fr}
+  .rows .meta{display:block;grid-column:2;margin-top:6px}
+  .meta-grid,.out{grid-template-columns:1fr 1fr}
+  .top nav{gap:14px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  html.js [data-rv]{opacity:1;transform:none;transition:none}
+  h1 .l>span{transform:none;transition:none}
+}
+
+.gap{display:inline-block;border:1px dashed var(--hot);color:var(--hot);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;margin:0 4px;vertical-align:2px}
+.note{font-size:14px;color:#26262a;margin-top:22px;max-width:56ch;padding-left:52px}
+.fee{display:flex;gap:clamp(16px,3vw,44px);flex-wrap:wrap;border-top:1px solid var(--ink);margin-top:clamp(22px,3vw,38px);padding-top:16px;font-size:13px;color:#26262a}
+.fee div{max-width:30ch}
+.fee b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:500}
+/* world plates */
+.world{padding-block:0 var(--gap-s)}
+.plate-box{position:relative;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 84%,rgba(0,0,0,.62) 92%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom,#000 0,#000 84%,rgba(0,0,0,.62) 92%,rgba(0,0,0,0) 100%);}
+.plate-box img{width:100%;height:auto;display:block}
+.live{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.live .r{animation:lift 20s linear infinite}
+.live .d{animation:cross 27s linear infinite}
+@keyframes lift{
+  0%{transform:translate(0,0);opacity:0}
+  5%{opacity:1}
+  88%{opacity:1}
+  97%{transform:translate(64px,-700px);opacity:0}
+  100%{transform:translate(66px,-716px);opacity:0}}
+@keyframes cross{
+  0%{transform:translate(-90px,0);opacity:0}
+  6%{opacity:.95}
+  50%{transform:translate(720px,-10px)}
+  94%{opacity:.95}
+  100%{transform:translate(1500px,4px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.live .r,.live .d{animation:none;opacity:0}}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <a class="mark" href="index.html">Neovik</a>
+  <nav><a href="method.html">Method</a><a href="work.html">Work</a><a href="practice.html">Practice</a><a href="contact.html">Contact</a></nav>
+</div></div><div class="rail">
+<a href="method.html"><span class="n">01</span>Method</a>
+<a href="work.html"><span class="n">02</span>Work</a>
+<a href="practice.html"><span class="n">03</span>Practice</a>
+<a href="contact.html"><span class="n">04</span>Contact</a>
+</div>
+<main>
+  <section class="hero wrap">
+    <div>
+      <p class="eyebrow">Deep-tech fundraising and business development</p>
+      <h1>
+        <span class="l"><span>Raise the round.</span></span>
+        <span class="l"><span>Sell the first units.</span></span>
+      </h1>
+      <p class="sub">Neovik raises seed and Series A rounds for Indian deep-tech companies, and sells the first units for the ones that are ready. Success fee on deep tech. Retainer for everything else.</p>
+    </div>
+    <div class="hero-side">
+      <p class="glance">Three named mandates, two more under NDA.</p>
+      <div class="tags"><span class="tag">Seed to Series A</span><span class="tag">Success fee in deep tech</span><span class="tag">Bengaluru</span></div>
+      <a class="go" href="work.html">See the mandates →</a>
+    </div>
+  </section>
+
+  <section class="world wrap" data-rv>
+    <div class="plate-box">
+      <img src="assets/img/neovik-market-square.webp" width="1400" height="788" alt="A deep-tech market: stalls of wafers, dish antennas, battery cells and instruments, a quantum computer on a plinth in the middle, rockets on their gantries behind.">
+      <svg class="live" viewBox="0 0 1400 788" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <g class="r" fill="#fdfcf8" stroke="#3a2f26" stroke-width="3" stroke-linejoin="round">
+          <path d="M560 214 l7 -16 h10 l7 16 z"/>
+          <path d="M562 214 v-44 c0 -9 6 -16 10 -22 c4 6 10 13 10 22 v44 z"/>
+          <path d="M562 196 l-9 14 v8 l9 -6 z"/>
+          <path d="M582 196 l9 14 v8 l-9 -6 z"/>
+          <circle cx="572" cy="160" r="4" fill="#3a2f26" stroke="none"/>
+        </g>
+        <g class="d" fill="#e9e4d8" stroke="#3a2f26" stroke-width="2.4" stroke-linejoin="round">
+          <rect x="694" y="470" width="18" height="8" rx="3"/>
+          <path d="M696 470 l-8 -6 M710 470 l8 -6" fill="none"/>
+          <ellipse cx="686" cy="462" rx="9" ry="2.6" fill="#fdfcf8"/>
+          <ellipse cx="720" cy="462" rx="9" ry="2.6" fill="#fdfcf8"/>
+          <path d="M696 478 v6 M710 478 v6" fill="none"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="proof" data-rv>
+      <p class="eyebrow">Work</p>
+      <ul class="rows">
+        <li><div class="row"><span class="no">01</span><span class="name">Applied Bioplastics</span><span class="meta">Materials. Seed round</span></div></li>
+        <li><div class="row"><span class="no">02</span><span class="name">Hobasa</span><span class="meta">Applied AI for finance and HR. Investor relations, ten meetings by mid-January</span></div></li>
+        <li><div class="row"><span class="no">03</span><span class="name">Megh Communications</span><span class="meta">Sovereign AI infrastructure. Capital, retainer, paused December 2026</span></div></li>
+      </ul>
+      <p class="note">Two further mandates, described without client names: a solar deep-tech Series A on success fee, and a US$4M water-treatment round on retainer.</p>
+      <a class="go" href="work.html">Work →</a>
+    </section>
+
+    <div class="blocks">
+
+      <section class="block">
+        <div class="art" data-rv><svg class="plate" viewBox="0 0 640 460" role="img" aria-label="Diagram: layered test data with one verified layer">
+<rect width="640" height="460" fill="#f4f2ed"/>
+<g transform="translate(0,-88)">
+<g stroke="#0a0a0a" stroke-width="1" fill="none" opacity=".85">
+<path d="M60 300 H580"/><path d="M60 340 H580"/><path d="M60 380 H580"/>
+</g>
+<g fill="#0a0a0a" opacity=".9">
+<rect x="60" y="232" width="520" height="8"/><rect x="60" y="252" width="520" height="8"/><rect x="60" y="272" width="520" height="8"/>
+</g>
+<rect x="60" y="300" width="520" height="10" fill="#ff3b00"/>
+<g fill="#0a0a0a" opacity=".35">
+<rect x="60" y="340" width="300" height="6"/><rect x="60" y="356" width="220" height="6"/><rect x="60" y="372" width="360" height="6"/>
+</g>
+<g font-family="Archivo,Arial" font-size="9" letter-spacing="2" fill="#6b6b66">
+<text x="60" y="212">TEST DATA</text><text x="470" y="212">VERIFIED</text>
+<text x="60" y="424">UNIT ECONOMICS</text><text x="430" y="424">MILESTONE</text>
+</g>
+<g fill="none" stroke="#ff3b00" stroke-width="1"><path d="M60 300 V212 H150"/></g>
+</g>
+</svg><p class="cap">Evidence, before argument</p></div>
+        <div data-rv>
+          <h2>How the work runs</h2>
+          <p>Evidence, argument, map, room. Once to raise the round, once to sell the first order. Same four moves, same standard of proof.</p>
+          <a class="go" href="method.html">Method →</a>
+        </div>
+      </section>
+
+      <section class="block flip">
+        <div class="art" data-rv><svg class="plate" viewBox="0 0 640 460" role="img" aria-label="Diagram: a short list of named funds, most ruled out">
+<rect width="640" height="460" fill="#f4f2ed"/>
+<g fill="#0a0a0a" opacity=".22"><circle cx="60" cy="70" r="4"/><circle cx="368" cy="230" r="4"/><circle cx="104" cy="110" r="4"/><circle cx="412" cy="270" r="4"/><circle cx="148" cy="150" r="4"/><circle cx="456" cy="310" r="4"/><circle cx="192" cy="190" r="4"/><circle cx="500" cy="70" r="4"/><circle cx="236" cy="230" r="4"/><circle cx="544" cy="110" r="4"/><circle cx="280" cy="270" r="4"/><circle cx="588" cy="150" r="4"/><circle cx="324" cy="310" r="4"/><circle cx="60" cy="190" r="4"/><circle cx="368" cy="70" r="4"/><circle cx="104" cy="230" r="4"/><circle cx="412" cy="110" r="4"/><circle cx="148" cy="270" r="4"/><circle cx="456" cy="150" r="4"/><circle cx="192" cy="310" r="4"/><circle cx="500" cy="190" r="4"/><circle cx="236" cy="70" r="4"/><circle cx="544" cy="230" r="4"/><circle cx="280" cy="110" r="4"/><circle cx="588" cy="270" r="4"/><circle cx="324" cy="150" r="4"/><circle cx="60" cy="310" r="4"/><circle cx="368" cy="190" r="4"/><circle cx="104" cy="70" r="4"/><circle cx="412" cy="230" r="4"/><circle cx="148" cy="110" r="4"/><circle cx="456" cy="270" r="4"/><circle cx="192" cy="150" r="4"/><circle cx="500" cy="310" r="4"/><circle cx="236" cy="190" r="4"/><circle cx="544" cy="70" r="4"/><circle cx="280" cy="230" r="4"/><circle cx="588" cy="110" r="4"/><circle cx="324" cy="270" r="4"/><circle cx="60" cy="150" r="4"/><circle cx="368" cy="310" r="4"/><circle cx="104" cy="190" r="4"/><circle cx="412" cy="70" r="4"/><circle cx="148" cy="230" r="4"/><circle cx="456" cy="110" r="4"/><circle cx="192" cy="270" r="4"/><circle cx="500" cy="150" r="4"/><circle cx="236" cy="310" r="4"/><circle cx="544" cy="190" r="4"/><circle cx="280" cy="70" r="4"/><circle cx="588" cy="230" r="4"/><circle cx="324" cy="110" r="4"/><circle cx="60" cy="270" r="4"/><circle cx="368" cy="150" r="4"/><circle cx="104" cy="310" r="4"/><circle cx="412" cy="190" r="4"/><circle cx="148" cy="70" r="4"/><circle cx="456" cy="230" r="4"/><circle cx="192" cy="110" r="4"/><circle cx="500" cy="270" r="4"/><circle cx="236" cy="150" r="4"/><circle cx="544" cy="310" r="4"/><circle cx="280" cy="190" r="4"/><circle cx="588" cy="70" r="4"/><circle cx="324" cy="230" r="4"/><circle cx="60" cy="110" r="4"/><circle cx="368" cy="270" r="4"/><circle cx="104" cy="150" r="4"/><circle cx="412" cy="310" r="4"/><circle cx="148" cy="190" r="4"/><circle cx="456" cy="70" r="4"/><circle cx="192" cy="230" r="4"/><circle cx="500" cy="110" r="4"/><circle cx="236" cy="270" r="4"/><circle cx="544" cy="150" r="4"/><circle cx="280" cy="310" r="4"/><circle cx="588" cy="190" r="4"/><circle cx="324" cy="70" r="4"/><circle cx="60" cy="230" r="4"/><circle cx="368" cy="110" r="4"/></g>
+<g fill="#ff3b00"><circle cx="60" cy="90" r="7"/><circle cx="450" cy="288" r="7"/><circle cx="294" cy="156" r="7"/><circle cx="138" cy="354" r="7"/><circle cx="528" cy="222" r="7"/><circle cx="372" cy="90" r="7"/><circle cx="216" cy="288" r="7"/><circle cx="60" cy="156" r="7"/><circle cx="450" cy="354" r="7"/></g>
+<g fill="none" stroke="#0a0a0a" stroke-width=".8" opacity=".5"><path d="M60 90 L216 222"/><path d="M450 288 L60 90"/><path d="M294 156 L450 288"/><path d="M138 354 L294 156"/><path d="M528 222 L138 354"/><path d="M372 90 L528 222"/><path d="M216 288 L372 90"/></g>
+<g font-family="Archivo,Arial" font-size="9" letter-spacing="2" fill="#6b6b66"><text x="60" y="424">TWENTY NAMES, NOT TWO HUNDRED</text></g>
+</svg><p class="cap">The list, not the database</p></div>
+        <div data-rv>
+          <h2>The list is the work</h2>
+          <p>Which twenty funds are writing this cheque, in this sector, this quarter. DeepTechTracker keeps that list current: 118 deep-tech fund profiles, each read from the fund's own pages.</p>
+          <a class="go" href="work.html">Work →</a>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="art" data-rv><svg class="plate" viewBox="0 0 640 460" role="img" aria-label="Diagram: a table with the right people in the room">
+<rect width="640" height="460" fill="#f4f2ed"/>
+<g fill="none" stroke="#0a0a0a" stroke-width="1" opacity=".8">
+<rect x="150" y="120" width="340" height="220"/><rect x="120" y="96" width="400" height="268" opacity=".35"/><rect x="90" y="72" width="460" height="316" opacity=".18"/>
+</g>
+<rect x="250" y="185" width="140" height="90" fill="#ff3b00"/>
+<g fill="#0a0a0a"><circle cx="150" cy="120" r="6"/><circle cx="490" cy="120" r="6"/><circle cx="150" cy="340" r="6"/><circle cx="490" cy="340" r="6"/></g>
+<g font-family="Archivo,Arial" font-size="9" letter-spacing="2" fill="#6b6b66"><text x="90" y="424">SEQUENCED, NOT BLASTED</text></g>
+</svg><p class="cap">The room, run</p></div>
+        <div data-rv>
+          <h2>One person in the room</h2>
+          <p>Parag Somani runs every mandate himself. Ten years of working, two of them in group strategy at Bajaj Finserv, then a consumer business of his own, then this.</p>
+          <a class="go" href="practice.html">Practice →</a>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+</main>
+<footer><div class="wrap foot-row">
+  <span>Neovik Advisors, Bengaluru</span><span><a href="contact.html">parag@theneovik.com</a></span><span>Deep tech, seed to Series A</span>
+</div></footer><script>
+document.documentElement.classList.add('js');
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('h1').forEach(h=>requestAnimationFrame(()=>h.classList.add('in')));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -6% 0px',threshold:.01});
+  document.querySelectorAll('[data-rv]').forEach(e=>{
+    const r=e.getBoundingClientRect();
+    if(r.top < innerHeight*0.98) e.classList.add('in'); else io.observe(e);
+  });
+});
+</script>
+</body>
+</html>
