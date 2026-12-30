@@ -1,15 +1,17 @@
-// Fills every <span data-fund-count>N</span> with the live number of fund
+// Fills every <span data-fund-count> in the HTML with the live number of fund
 // profile pages published on DeepTechTracker, counted from its sitemap at
 // build time, so the page states today's number instead of a remembered one.
 //
-// The number in the HTML is the fallback: if the sitemap cannot be read, the
-// committed value is left untouched and the build still succeeds.
+// If the count cannot be fetched the sentence is rendered WITHOUT a number
+// rather than with a stale one: "deep-tech fund profiles, each read from the
+// fund's own pages" is true on any day, a remembered number is true on one.
+// A failed fetch is logged loudly and never fails the deploy.
 
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 
 const SITEMAP = 'https://deeptechtracker.com/sitemap.xml';
 const FUND_PATH = /^https:\/\/deeptechtracker\.com\/funding-now\/([a-z0-9-]+)\/?$/i;
-const MARKER = /(<span data-fund-count>)(\d+)(<\/span>)/g;
+const MARKER = /(<span data-fund-count>)([^<]*)(<\/span>)/g;
 const SANITY = { min: 50, max: 5000 };
 
 async function liveFundCount() {
@@ -30,26 +32,31 @@ async function liveFundCount() {
 }
 
 async function main() {
-  let count;
+  let value;
   try {
-    count = await liveFundCount();
+    const count = await liveFundCount();
+    value = `${count} `;
     console.log(`fund count: ${count} profile pages in the sitemap`);
   } catch (err) {
-    console.warn(`fund count: could not read the sitemap (${err.message}); leaving the committed number in place`);
-    return;
+    value = '';
+    console.error('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!');
+    console.error(`FUND COUNT UNAVAILABLE: ${err.message}`);
+    console.error('Rendering the sentence without a number rather than with a stale one.');
+    console.error('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!');
   }
 
   const pages = (await readdir('.')).filter((f) => f.endsWith('.html'));
   for (const page of pages) {
     const html = await readFile(page, 'utf8');
+    MARKER.lastIndex = 0;
     if (!MARKER.test(html)) continue;
     MARKER.lastIndex = 0;
-    const next = html.replace(MARKER, `$1${count}$3`);
+    const next = html.replace(MARKER, `$1${value}$3`);
     if (next !== html) {
       await writeFile(page, next);
-      console.log(`${page}: fund count set to ${count}`);
+      console.log(`${page}: fund count ${value ? `set to ${value.trim()}` : 'left out'}`);
     }
   }
 }
 
-main().catch((err) => console.warn(`fund count: skipped (${err.message})`));
+main().catch((err) => console.error(`FUND COUNT STEP FAILED: ${err.message}`));
