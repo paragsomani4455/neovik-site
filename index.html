@@ -183,6 +183,11 @@ html.js [data-rv].in{opacity:1;transform:none}
   94%{opacity:.95}
   100%{transform:translate(1500px,4px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.live .r,.live .d{animation:none;opacity:0}}
+@media (max-width:700px){
+  .world{padding-block:0 18px}
+  .plate-box{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),rgba(0,0,0,0) 100%);
+    mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
+}
 </style>
 </head>
 <body>
