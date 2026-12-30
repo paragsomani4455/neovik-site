@@ -127,6 +127,16 @@ blockquote cite{display:block;font-family:var(--sans);font-style:normal;font-siz
 .four{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);padding-block:clamp(26px,4vw,44px);border-top:1px solid var(--line)}
 .four h4{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.2vw,28px);margin:0 0 8px}
 .four p{margin:0;font-size:14px;color:#26262a}
+.world{padding-block:0 var(--gap-s)}
+.world img{width:100%;height:auto;display:block;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 84%,rgba(0,0,0,.62) 92%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom,#000 0,#000 84%,rgba(0,0,0,.62) 92%,rgba(0,0,0,0) 100%);}
+@media (max-width:700px){
+  .world{padding-block:0 18px}
+  .world img{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),rgba(0,0,0,0) 100%);
+    mask-image:linear-gradient(to bottom,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
+}
+
 
 /* contact */
 .contact{padding-block:clamp(40px,6vw,80px)}
@@ -197,6 +207,10 @@ html.js [data-rv].in{opacity:1;transform:none}
       <div><h4>One sector</h4><p>Deep tech on success fee. Everything else on retainer, if it is taken at all.</p></div>
     </div>
   </div>
+
+  <section class="world wrap" data-rv>
+    <img src="assets/img/neovik-room.webp" width="1400" height="787" loading="lazy" alt="A meeting room in the same drawn hand as the market: a long table loaded with wafer carriers, an open crate of machined instruments, a dewar, a coiled cable and a dish antenna in its crate, folders stacked at the end, a screen with a drawn chart, a whiteboard, and a window onto gantries and dish antennas under a cool grey sky.">
+  </section>
 </main>
 <footer><div class="wrap foot-row">
   <span>Neovik Advisors, Bengaluru</span><span><a href="contact.html">parag@theneovik.com</a></span><span>Deep tech, seed to Series A</span>
