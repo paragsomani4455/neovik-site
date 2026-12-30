@@ -161,6 +161,11 @@ html.js [data-rv].in{opacity:1;transform:none}
 .fee{display:flex;gap:clamp(16px,3vw,44px);flex-wrap:wrap;border-top:1px solid var(--ink);margin-top:clamp(22px,3vw,38px);padding-top:16px;font-size:13px;color:#26262a}
 .fee div{max-width:30ch}
 .fee b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:500}
+/* world plates */
+.world{padding-block:0 var(--gap-s)}
+.world img{width:100%;height:auto;display:block;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 84%,rgba(0,0,0,.62) 92%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(to bottom,#000 0,#000 84%,rgba(0,0,0,.62) 92%,rgba(0,0,0,0) 100%);}
 </style>
 </head>
 <body>
@@ -188,6 +193,10 @@ html.js [data-rv].in{opacity:1;transform:none}
       <div class="tags"><span class="tag">Seed to Series A</span><span class="tag">Success fee in deep tech</span><span class="tag">Bengaluru</span></div>
       <a class="go" href="work.html">See the mandates →</a>
     </div>
+  </section>
+
+  <section class="world wrap" data-rv>
+    <img src="assets/img/neovik-market-square.webp" width="1400" height="788" alt="A deep-tech market: stalls of wafers, dish antennas, battery cells and instruments, a quantum computer on a plinth in the middle, rockets on their gantries behind.">
   </section>
 
   <div class="wrap">
