@@ -96,6 +96,7 @@ h1 em{font-style:italic;color:var(--hot)}
 /* method page */
 .track2{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--ink);margin-top:clamp(24px,4vw,44px)}
 .track2 .side{padding:clamp(20px,3vw,36px)}
+.track2 .side .obj{width:clamp(80px,9vw,112px);height:auto;display:block;margin:0 0 clamp(14px,2vw,18px)}
 .track2 .side+.side{border-left:1px solid var(--ink)}
 .track2 h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,3vw,40px);margin:0 0 16px}
 .track2 ol{margin:0;padding:0;list-style:none;counter-reset:m}
@@ -181,6 +182,7 @@ html.js [data-rv].in{opacity:1;transform:none}
   <div class="wrap">
     <div class="track2" data-rv>
       <div class="side">
+        <img class="obj" src="assets/img/obj-rocket.webp" alt="" width="900" height="675" loading="lazy">
         <h3>Capital</h3>
         <ol>
           <li><b>Evidence.</b> Test data, unit economics, and the milestone the money buys. Written so a fund partner can check it without a call.</li>
@@ -190,6 +192,7 @@ html.js [data-rv].in{opacity:1;transform:none}
         </ol>
       </div>
       <div class="side">
+        <img class="obj" src="assets/img/obj-crate.webp" alt="" width="900" height="675" loading="lazy">
         <h3>Commercial</h3>
         <ol>
           <li><b>Evidence.</b> Field performance, cost per unit against the incumbent, the pilot that survived a bad week.</li>
